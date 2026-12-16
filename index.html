@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pulse | Technology Trends Dashboard</title>
+
+    <meta name="description" content="Explore live technology trends, popular stories and technology community insights.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <div>
+                    <h2>PULSE<span>.</span></h2>
+                    <small>TECH INTELLIGENCE</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <a href="#overview" class="nav-link active">
+                    <span>◈</span> Overview
+                </a>
+
+                <a href="#trending" class="nav-link">
+                    <span>↗</span> Trending Stories
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span>▥</span> Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <div>
+                        <strong>Live Intelligence</strong>
+                        <small>Connected to Hacker News</small>
+                    </div>
+                </div>
+
+                <p>POWERED BY PUBLIC DATA</p>
+                <p>© 2026 PULSE DASHBOARD</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="overview">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">TECHNOLOGY INTELLIGENCE</p>
+                    <h1>Discover What's <span>Trending.</span></h1>
+                    <p class="header-description">
+                        A real-time window into the technology community.
+                    </p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-badge">
+                        <span class="live-dot"></span>
+                        LIVE DATA
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- DATE AND SOURCE -->
+            <section class="info-strip">
+
+                <div>
+                    <span class="info-icon">✳</span>
+                    <span>INSIGHTS FROM THE TECH COMMUNITY</span>
+                </div>
+
+                <div id="lastUpdated">
+                    Waiting for live data...
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>TOP STORIES AVAILABLE</span>
+                        <span class="stat-icon">◈</span>
+                    </div>
+
+                    <h2 id="totalStories">--</h2>
+                    <p>Stories retrieved from the API</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>TOTAL STORY POINTS</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+
+                    <h2 id="totalPoints">--</h2>
+                    <p>Combined points of loaded stories</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>TOTAL COMMENTS</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+
+                    <h2 id="totalComments">--</h2>
+                    <p>Discussion activity in loaded stories</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>AVERAGE SCORE</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+
+                    <h2 id="averageScore">--</h2>
+                    <p>Average points per loaded story</p>
+                </article>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="analytics-grid" id="analytics">
+
+                <article class="panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">DATA VISUALIZATION</p>
+                            <h2>Story Popularity</h2>
+                        </div>
+
+                        <span class="panel-tag">TOP STORIES</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="popularityChart"></canvas>
+                    </div>
+
+                </article>
+
+
+                <article class="panel insights-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">COMMUNITY INSIGHTS</p>
+                            <h2>Engagement</h2>
+                        </div>
+                    </div>
+
+                    <div class="engagement-number">
+                        <h2 id="engagementTotal">--</h2>
+                        <span>COMMENTS</span>
+                    </div>
+
+                    <div class="chart-container engagement-chart">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+
+                    <p class="chart-note">
+                        Discussion across the loaded stories.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- TRENDING STORIES -->
+            <section class="panel stories-panel" id="trending">
+
+                <div class="stories-header">
+
+                    <div>
+                        <p class="eyebrow">WHAT THE COMMUNITY IS READING</p>
+                        <h2>Trending Stories <span class="heading-dot">.</span></h2>
+                        <p class="section-description">
+                            Popular stories ranked by community points.
+                        </p>
+                    </div>
+
+                    <div class="story-count" id="storyCount">
+                        LOADING STORIES
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filter-bar">
+
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="top">
+                            Top Stories
+                        </button>
+
+                        <button class="filter-btn" data-filter="new">
+                            New Stories
+                        </button>
+
+                        <button class="filter-btn" data-filter="ask">
+                            Ask HN
+                        </button>
+
+                        <button class="filter-btn" data-filter="show">
+                            Show HN
+                        </button>
+
+                        <button class="filter-btn" data-filter="jobs">
+                            Jobs
+                        </button>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search stories..."
+                        aria-label="Search stories"
+                    >
+
+                </div>
+
+
+                <!-- STORIES WILL LOAD HERE -->
+                <div class="stories-list" id="storiesList">
+
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Connecting to live technology data...</p>
+                    </div>
+
+                </div>
+
+                <div id="emptyState" hidden>
+                    No stories found.
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div>
+                    <strong>PULSE<span>.</span></strong>
+                    <p>Making technology trends easier to understand.</p>
+                </div>
+
+                <p>DATA SOURCE: HACKER NEWS PUBLIC API</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
